@@ -1,0 +1,28 @@
+# docker-compose.yml
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_PATH=/app/models/tuned_random_forest.pkl
+      - MODEL_VERSION=1.0.0
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Bonus: MLflow service (+5 marks)
+#   mlflow:
+#     image: ghcr.io/mlflow/mlflow:v2.12.1
+#     ports:
+#       - "5000:5000"
+#     command: mlflow server --host 0.0.0.0 --port 5000
+#     volumes:
+#       - mlflow-data:/mlflow
+#     restart: unless-stopped
+
+# volumes:
+#   mlflow-data:
